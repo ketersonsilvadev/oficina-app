@@ -1,0 +1,294 @@
+/* ========== 1. VARIÁVEIS ==========
+   Guardamos as cores num lugar só. Se quiser mudar o visual,
+   é só trocar aqui. */
+:root {
+  --fundo: #f4f6f8;
+  --cartao: #ffffff;
+  --texto: #1c2733;
+  --texto-suave: #5d6b7a;
+  --borda: #e2e7ec;
+  --marca: #1f4e79;          /* azul-aço: lembra ferramenta */
+
+  --aguardando: #b7791f;     /* amarelo escuro (texto) */
+  --aguardando-bg: #fdf3d8;
+  --andamento: #1f5fbf;
+  --andamento-bg: #e3eefc;
+  --pronto: #1e7a46;
+  --pronto-bg: #def4e7;
+}
+
+/* ========== 2. RESET BÁSICO ==========
+   Tira as margens padrão do navegador e faz o tamanho
+   dos elementos incluir padding e borda. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Manrope", system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--andamento);
+  outline-offset: 2px;
+}
+
+/* ========== 3. CABEÇALHO ========== */
+.topo {
+  background: var(--marca);
+  color: #fff;
+  padding: 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.topo h1 { font-size: 1.5rem; font-weight: 800; }
+.topo__sub { font-size: 0.9rem; opacity: 0.8; }
+
+.botao {
+  background: #fff;
+  color: var(--marca);
+  font-weight: 800;
+  text-decoration: none;
+  padding: 14px 20px;        /* botão grande, fácil de tocar */
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* ========== 4. CONTEÚDO ========== */
+.conteudo {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ========== 5. FILTROS ========== */
+.filtros {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;          /* no celular, rola para o lado */
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.filtro {
+  font: inherit;
+  font-weight: 600;
+  background: var(--cartao);
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  border-radius: 999px;      /* formato de pílula */
+  padding: 10px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filtro span { margin-left: 6px; font-weight: 800; }
+
+.filtro--ativo {
+  background: var(--texto);
+  color: #fff;
+  border-color: var(--texto);
+}
+
+/* ========== 6. LISTA E CARTÕES ==========
+   Grid: 1 coluna no celular. No computador vira 2 (veja o @media). */
+.lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-left: 6px solid var(--borda);  /* faixa colorida do status */
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.cartao--aguardando { border-left-color: var(--aguardando); }
+.cartao--andamento  { border-left-color: var(--andamento); }
+.cartao--pronto     { border-left-color: var(--pronto); }
+
+.cartao__linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.placa {
+  font-weight: 800;
+  letter-spacing: 1px;
+  border: 2px solid var(--texto);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.9rem;
+}
+
+.cartao__carro { font-size: 1.15rem; }
+.cartao__cliente { color: var(--texto-suave); font-size: 0.9rem; }
+.cartao__problema { margin: 10px 0; }
+.cartao__valor { font-weight: 800; }
+
+/* ========== 7. ETIQUETAS DE STATUS ==========
+   Cor + texto: ninguém depende só da cor para entender. */
+.status {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.status--aguardando { background: var(--aguardando-bg); color: var(--aguardando); }
+.status--andamento  { background: var(--andamento-bg);  color: var(--andamento); }
+.status--pronto     { background: var(--pronto-bg);     color: var(--pronto); }
+
+/* ========== 8. TELAS MAIORES ==========
+   Mobile-first: o código acima é do celular.
+   Aqui só ajustamos o que muda em telas maiores. */
+@media (min-width: 700px) {
+  .lista { grid-template-columns: repeat(2, 1fr); }
+  .topo { padding: 28px 40px; }
+}
+
+/* ========== 9. FORMULÁRIO (etapa 2) ========== */
+.conteudo--estreito { max-width: 600px; }
+
+.formulario {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 24px 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.campo { display: grid; gap: 6px; }
+
+.campo label { font-weight: 600; font-size: 0.95rem; }
+
+/* font-size 16px evita o zoom automático do iPhone ao tocar no campo */
+.campo input,
+.campo textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--texto);
+  background: #fff;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  padding: 14px;
+  width: 100%;
+}
+
+.campo textarea { resize: vertical; }
+
+.campo input::placeholder,
+.campo textarea::placeholder { color: #9aa6b2; }
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--marca);
+  box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.2);
+}
+
+/* Placa e carro lado a lado quando há espaço */
+.campo-dupla { display: grid; gap: 18px; }
+
+/* Botão principal do formulário */
+.botao--cheio {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: var(--marca);
+  color: #fff;
+  border: none;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .campo-dupla { grid-template-columns: 1fr 1.4fr; }
+  .formulario { padding: 32px; }
+}
+
+/* ========== 10. LISTA VAZIA (etapa 3) ========== */
+.vazio {
+  grid-column: 1 / -1;       /* ocupa todas as colunas do grid */
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 40px 16px;
+}
+
+/* ========== 11. CARTÃO CLICÁVEL E DETALHES (etapa 4) ========== */
+.cartao-link { display: block; color: inherit; text-decoration: none; }
+.cartao-link:hover .cartao { border-color: var(--marca); }
+.cartao-link:focus-visible { outline: 3px solid var(--andamento); outline-offset: 3px; border-radius: 12px; }
+
+.bloco {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.bloco h3 { font-size: 1rem; margin-bottom: 12px; }
+
+.botao--zap { display: inline-block; margin-top: 14px; background: var(--pronto); color: #fff; }
+
+.status-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pecas { list-style: none; margin-bottom: 14px; }
+.pecas li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+.pecas li span:first-child { flex: 1; }
+.peca-vazia { color: var(--texto-suave); }
+.peca-remover {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--texto-suave);
+  cursor: pointer;
+  padding: 8px;
+}
+
+.peca-form { display: grid; gap: 12px; }
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--texto);
+}
+
+.botao-perigo {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  color: #b42318;
+  border: 1.5px solid #b42318;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .peca-form { grid-template-columns: 2fr 1fr; align-items: end; }
+  .peca-form .botao--cheio { grid-column: 1 / -1; }
+}

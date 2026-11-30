@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel da Oficina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div>
+      <h1>Ordens de serviço</h1>
+      <p class="topo__sub">Tudo que está na oficina hoje</p>
+    </div>
+    <a href="nova-os.html" class="botao">+ Nova OS</a>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- data-filtro: qual status o botão mostra.
+         data-contagem: onde o JS escreve o número. -->
+    <nav class="filtros" aria-label="Filtrar por status">
+      <button class="filtro filtro--ativo" data-filtro="todas">Todas <span data-contagem="todas">0</span></button>
+      <button class="filtro" data-filtro="aguardando">Aguardando <span data-contagem="aguardando">0</span></button>
+      <button class="filtro" data-filtro="andamento">Em andamento <span data-contagem="andamento">0</span></button>
+      <button class="filtro" data-filtro="pronto">Pronto <span data-contagem="pronto">0</span></button>
+    </nav>
+
+    <!-- Os cartões agora são criados pelo JavaScript aqui dentro -->
+    <section class="lista" id="lista" aria-label="Lista de ordens de serviço"></section>
+  </main>
+
+</body>
+</html>

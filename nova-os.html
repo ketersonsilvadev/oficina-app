@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div>
+      <h1>Nova OS</h1>
+      <p class="topo__sub">Preencha o básico, o resto dá pra completar depois</p>
+    </div>
+    <a href="index.html" class="botao">Voltar</a>
+  </header>
+
+  <main class="conteudo conteudo--estreito">
+
+    <!-- Cada campo = um <label> + um <input>.
+         O "for" do label precisa ser igual ao "id" do input.
+         Assim, tocar no texto já seleciona o campo. -->
+    <form class="formulario" id="form-os" action="#">
+
+      <div class="campo">
+        <label for="cliente">Nome do cliente</label>
+        <input type="text" id="cliente" name="cliente"
+               placeholder="Ex: João Pereira" autocomplete="name" required>
+      </div>
+
+      <div class="campo">
+        <label for="telefone">Telefone / WhatsApp</label>
+        <input type="tel" id="telefone" name="telefone"
+               placeholder="(34) 99999-9999" inputmode="tel" autocomplete="tel" required>
+      </div>
+
+      <div class="campo-dupla">
+        <div class="campo">
+          <label for="placa">Placa</label>
+          <input type="text" id="placa" name="placa"
+                 placeholder="ABC-1D23" maxlength="8" required>
+        </div>
+
+        <div class="campo">
+          <label for="modelo">Carro</label>
+          <input type="text" id="modelo" name="modelo"
+                 placeholder="Ex: Fiat Uno 2012" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="problema">O que o carro tem?</label>
+        <textarea id="problema" name="problema" rows="4"
+                  placeholder="Ex: barulho no freio ao frear forte" required></textarea>
+      </div>
+
+      <button type="submit" class="botao botao--cheio">Salvar OS</button>
+
+    </form>
+  </main>
+
+</body>
+</html>

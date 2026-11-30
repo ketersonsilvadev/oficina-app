@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes da OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- A ordem importa: app.js primeiro (funções compartilhadas), depois detalhes.js -->
+  <script src="app.js" defer></script>
+  <script src="detalhes.js" defer></script>
+</head>
+<body>
+
+  <header class="topo">
+    <div>
+      <h1>Detalhes da OS</h1>
+      <p class="topo__sub">Atualize o andamento do serviço</p>
+    </div>
+    <a href="index.html" class="botao">Voltar</a>
+  </header>
+
+  <main class="conteudo conteudo--estreito">
+
+    <!-- "hidden" esconde o elemento. O JS decide qual dos dois mostrar. -->
+    <p class="vazio" id="nao-encontrada" hidden>
+      OS não encontrada. <a href="index.html">Voltar ao painel</a>
+    </p>
+
+    <div id="conteudo-os" hidden>
+
+      <!-- Dados do carro e do cliente -->
+      <section class="bloco">
+        <div class="cartao__linha">
+          <span class="placa" id="d-placa"></span>
+          <span class="status" id="d-status"></span>
+        </div>
+        <h2 class="cartao__carro" id="d-modelo"></h2>
+        <p class="cartao__cliente" id="d-cliente"></p>
+        <p class="cartao__problema" id="d-problema"></p>
+        <a class="botao botao--zap" id="d-whats" target="_blank" rel="noopener">Avisar cliente no WhatsApp</a>
+      </section>
+
+      <!-- Troca de status -->
+      <section class="bloco">
+        <h3>Status</h3>
+        <div class="status-botoes">
+          <button type="button" class="filtro" data-status="aguardando">Aguardando</button>
+          <button type="button" class="filtro" data-status="andamento">Em andamento</button>
+          <button type="button" class="filtro" data-status="pronto">Pronto</button>
+        </div>
+      </section>
+
+      <!-- Peças -->
+      <section class="bloco">
+        <h3>Peças</h3>
+        <ul class="pecas" id="lista-pecas"></ul>
+
+        <form class="peca-form" id="form-peca">
+          <div class="campo">
+            <label for="peca-nome">Peça</label>
+            <input type="text" id="peca-nome" name="nome" placeholder="Ex: Pastilha de freio" required>
+          </div>
+          <div class="campo">
+            <label for="peca-valor">Valor (R$)</label>
+            <input type="number" id="peca-valor" name="valor" placeholder="0,00"
+                   min="0" step="0.01" inputmode="decimal" required>
+          </div>
+          <button type="submit" class="botao botao--cheio">Adicionar peça</button>
+        </form>
+      </section>
+
+      <!-- Mão de obra e total -->
+      <section class="bloco">
+        <h3>Valores</h3>
+        <div class="campo">
+          <label for="mao-de-obra">Mão de obra (R$)</label>
+          <input type="number" id="mao-de-obra" placeholder="0,00"
+                 min="0" step="0.01" inputmode="decimal">
+        </div>
+        <p class="total"><span>Total</span><span id="d-total">R$ 0,00</span></p>
+      </section>
+
+      <button type="button" class="botao-perigo" id="btn-excluir">Excluir esta OS</button>
+
+    </div>
+  </main>
+
+</body>
+</html>
