@@ -40,8 +40,29 @@ function montarMensagem() {
       " já está sendo preparado. Avisamos por aqui assim que ficar pronto.";
   }
 
+  // Aguardando: se já tem peças ou mão de obra, manda o orçamento completo
+  if (calcularTotal(osAtual) > 0) {
+    return "Olá, " + primeiroNome + "! Recebemos o seu " + carro +
+      ". Segue o orçamento:\n\n" + montarLinhasOrcamento() +
+      "\n\n*Total: " + formatarReais(calcularTotal(osAtual)) + "*" +
+      "\n\nPodemos começar o serviço?";
+  }
+
+  // Ainda sem valores: avisa que o orçamento vem depois
   return "Olá, " + primeiroNome + "! Recebemos o seu " + carro +
     ". Assim que terminarmos a avaliação, enviamos o orçamento por aqui.";
+}
+
+/* Monta as linhas do orçamento, uma por item:
+   "• Pastilha de freio: R$ 120,00" */
+function montarLinhasOrcamento() {
+  const linhas = osAtual.pecas.map(
+    (peca) => "• " + peca.nome + ": " + formatarReais(peca.valor)
+  );
+  if (osAtual.maoDeObra > 0) {
+    linhas.push("• Mão de obra: " + formatarReais(osAtual.maoDeObra));
+  }
+  return linhas.join("\n"); // "\n" = quebra de linha
 }
 
 /* Link do WhatsApp: só números, com o código do Brasil (55) na frente.
